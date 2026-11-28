@@ -68,15 +68,23 @@ def calculate(config, games):
             continue
     selected = {}
     extras = []
+    results = []
     for g in sorted(eligible.values(), key=lambda g: (g['end_time'], g['url'])):
-        key = (g['white'], g['black'])
-        if key not in selected:
-            selected[key] = g
+        key = tuple(sorted((g['white'], g['black'])))
+        pair_games = selected.setdefault(key, [])
+        if len(pair_games) < 2:
+            pair_games.append(g)
+            results.append(g)
         else:
             extras.append(g)
-    results = list(selected.values())
-    fixtures = [{'white': w, 'black': b, 'game': selected.get((w, b))}
-                for w in roster.values() for b in roster.values() if w != b]
+    players = list(roster.values())
+    fixtures = []
+    for i, first in enumerate(players):
+        for second in players[i+1:]:
+            pair_games = selected.get(tuple(sorted((first, second))), [])
+            for slot in range(2):
+                fixtures.append({'players': [first, second], 'number': slot + 1,
+                                 'game': pair_games[slot] if slot < len(pair_games) else None})
     rows = {p: {'player': p, 'played': 0, 'wins': 0, 'draws': 0, 'losses': 0,
                 'points': 0, 'head_to_head': 0, 'sonneborn_berger': 0} for p in roster.values()}
     for g in results:

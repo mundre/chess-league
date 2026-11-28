@@ -25,15 +25,26 @@ class LeagueTests(unittest.TestCase):
         self.assertEqual(calculate(CONFIG,[game(black='Alice')])['completed_games'],0)
         g=game();g['time_control']='900+0'
         self.assertEqual(calculate(CONFIG,[g])['completed_games'],1)
-    def test_first_color_and_deduplication(self):
+    def test_first_two_same_color_and_deduplication(self):
         early=game(2,white='alice',black='BOB',end=START+10);later=game(3,end=START+20)
         reverse=game(4,white='Bob',black='Alice',end=START+30)
         result=calculate(CONFIG,[later,early,reverse,copy.deepcopy(early)])
-        self.assertEqual([g['url'] for g in result['results']],[early['url'],reverse['url']])
+        self.assertEqual([g['url'] for g in result['results']],[early['url'],later['url']])
         self.assertEqual(len(result['extra_games']),1)
         self.assertEqual(result['total_games'],6)
-        self.assertEqual(result['crosstable']['Alice']['Bob'],{'points':1,'played':2})
+        self.assertEqual(result['crosstable']['Alice']['Bob'],{'points':2,'played':2})
         self.assertIsNone(result['crosstable']['Alice']['Alice'])
+        pair = [f for f in result['fixtures'] if f['players'] == ['Alice','Bob']]
+        self.assertEqual([f['number'] for f in pair], [1,2])
+        self.assertTrue(all(f['game'] for f in pair))
+        remaining = [f for f in result['fixtures'] if f['players'] == ['Alice','Carol']]
+        self.assertTrue(all(f['game'] is None for f in remaining))
+        self.assertEqual(result['standings'][0]['remaining'],2)
+    def test_first_two_opposite_colors(self):
+        games=[game(1),game(2,white='Bob',black='Alice',end=START+1),game(3,end=START+2)]
+        data=calculate(CONFIG,games)
+        self.assertEqual([g['url'] for g in data['results']],[games[0]['url'],games[1]['url']])
+        self.assertEqual(data['crosstable']['Alice']['Bob'],{'points':1,'played':2})
     def test_exclusion(self):
         config=copy.deepcopy(CONFIG);config['excluded_games']=[game()['url']]
         self.assertEqual(calculate(config,[game(),game(2)])['results'][0]['url'],game(2)['url'])

@@ -2,7 +2,7 @@
 
 Automated [Chess.com club](https://www.chess.com/club/khukuri-chess-club) league. Website: https://mundre.github.io/chess-league/
 
-**Season:** November 28, 2026 through February 28, 2027, inclusive in `America/Los_Angeles`. **Games:** rated standard rapid, 15 minutes + 0 seconds. **Format:** double round robin, one game per color per opponent, flexible scheduling.
+**Season:** November 28, 2026 through February 28, 2027, inclusive in `America/Los_Angeles`. **Games:** rated standard rapid, 15 minutes + 0 seconds. **Format:** double round robin, two games per opponent with random colors, flexible scheduling.
 
 ## Enable GitHub Pages (one time)
 
@@ -28,9 +28,9 @@ Keep the roster stable once everyone has joined. Removing a player removes their
 
 ## How members play
 
-Arrange a game with each roster opponent. Send a direct Chess.com challenge with **Standard**, **Rated**, **15 minutes**, **0 increment**, and the color shown in Fixtures. Play the second game with reversed colors before the deadline. No tournament registration or score submission is needed.
+Arrange a game with each roster opponent. Send a direct Chess.com challenge with **Standard**, **Rated**, **15 minutes**, **0 increment**, and **Random** color. Play both games before the deadline; the same color may occur twice. No tournament registration or score submission is needed.
 
-The **first eligible completed game for each ordered White/Black pairing** counts. All qualifying public games between roster members can count, including games outside the club. Use a different time control for practice. Later rematches in the same color do not replace results. Games are ordered by completion timestamp, then URL for deterministic ties. Aborted games and unrecognized result combinations do not count.
+The **first two eligible completed games between each pair, regardless of colors,** count. Select Random color in each Chess.com challenge; the API reports actual colors but cannot verify how the challenge color was selected. All qualifying public games between roster members can count, including games outside the club. Use a different time control for practice. Later games beyond the first two do not replace results. Games are ordered by completion timestamp, then URL for deterministic ties. Aborted games and unrecognized result combinations do not count.
 
 Eligibility uses **completion time**, not start time: `2026-11-28T08:00:00Z <= end_time < 2027-03-01T08:00:00Z`. February 28 Pacific games finishing on March 1 UTC are included; games finishing after midnight Pacific are excluded.
 
@@ -38,7 +38,7 @@ Eligibility uses **completion time**, not start time: `2026-11-28T08:00:00Z <= e
 
 Win 1, draw ½, loss 0. Tiebreaks: total points, then head-to-head points among **all players tied on total points** (one mini-league pass), then Sonneborn–Berger (opponents' points multiplied by your score against them). Exact ties share a rank, with alphabetical display order. Tiebreaks are provisional until all games finish. Unplayed fixtures have no automatic forfeits.
 
-To exclude a game, add its canonical replay URL to `excluded_games` in `league.json`, without a trailing slash, and commit. The next eligible game for that color pairing is selected. Corrections are public in Git history.
+To exclude a game, add its canonical replay URL to `excluded_games` in `league.json`, without a trailing slash, and commit. The next eligible game for that pair is selected. Corrections are public in Git history.
 
 The website includes standings, per-player W/D/L and remaining games, fixtures, replay-linked results, player filters, progress, and a crosstable.
 
