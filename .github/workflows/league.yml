@@ -1,0 +1,74 @@
+name: Refresh league and deploy Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: league-pages
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      active: ${{ steps.season.outputs.active }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test league logic
+        run: python -m unittest discover -s tests -v
+      - name: Check season refresh window
+        id: season
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import os, sys, json
+          sys.path.insert(0, 'scripts')
+          from league import bounds
+          start, end = bounds(json.load(open('league.json')))
+          active = os.environ['EVENT_NAME'] != 'schedule' or start <= datetime.now(timezone.utc).timestamp() < end + 3*86400
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'active={str(active).lower()}\n')
+          PY
+      - name: Refresh completed games
+        if: steps.season.outputs.active == 'true'
+        run: python scripts/refresh.py
+      - name: Persist last successful data
+        if: steps.season.outputs.active == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/data/league.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh league data [skip ci]'
+            git push origin HEAD:main
+          fi
+      - name: Upload website
+        if: steps.season.outputs.active == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    if: needs.refresh.outputs.active == 'true'
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

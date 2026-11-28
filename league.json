@@ -1,0 +1,10 @@
+{
+  "name": "Khukuri Chess Club",
+  "club": "khukuri-chess-club",
+  "timezone": "America/Los_Angeles",
+  "start_date": "2026-11-28",
+  "end_date": "2027-02-28",
+  "roster": ["captainmundre"],
+  "roster_source": "Public club membership snapshot on 2026-11-28; organizer may explicitly add participants.",
+  "excluded_games": []
+}

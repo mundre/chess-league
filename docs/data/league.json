@@ -1,0 +1,42 @@
+{
+  "config": {
+    "name": "Khukuri Chess Club",
+    "club": "khukuri-chess-club",
+    "timezone": "America/Los_Angeles",
+    "start_date": "2026-11-28",
+    "end_date": "2027-02-28",
+    "roster": [
+      "captainmundre"
+    ],
+    "roster_source": "Public club membership snapshot on 2026-11-28; organizer may explicitly add participants.",
+    "excluded_games": []
+  },
+  "updated_at": "2026-11-28T19:36:33.587830+00:00",
+  "sources": [
+    "https://api.chess.com/pub/player/captainmundre/games/2026/11"
+  ],
+  "standings": [
+    {
+      "player": "captainmundre",
+      "played": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "points": 0,
+      "head_to_head": 0,
+      "sonneborn_berger": 0,
+      "rank": 1,
+      "remaining": 0
+    }
+  ],
+  "fixtures": [],
+  "results": [],
+  "crosstable": {
+    "captainmundre": {
+      "captainmundre": null
+    }
+  },
+  "extra_games": [],
+  "total_games": 0,
+  "completed_games": 0
+}
