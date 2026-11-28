@@ -2,7 +2,7 @@
 
 Automated [Chess.com club](https://www.chess.com/club/khukuri-chess-club) league. Website: https://mundre.github.io/chess-league/
 
-**Season:** November 28, 2026 through February 28, 2027, inclusive in `America/Los_Angeles`. **Games:** rated standard rapid, 20 minutes + 0 seconds. **Format:** double round robin, one game per color per opponent, flexible scheduling.
+**Season:** November 28, 2026 through February 28, 2027, inclusive in `America/Los_Angeles`. **Games:** rated standard rapid, 15 minutes + 0 seconds. **Format:** double round robin, one game per color per opponent, flexible scheduling.
 
 ## Enable GitHub Pages (one time)
 
@@ -28,7 +28,7 @@ Keep the roster stable once everyone has joined. Removing a player removes their
 
 ## How members play
 
-Arrange a game with each roster opponent. Send a direct Chess.com challenge with **Standard**, **Rated**, **20 minutes**, **0 increment**, and the color shown in Fixtures. Play the second game with reversed colors before the deadline. No tournament registration or score submission is needed.
+Arrange a game with each roster opponent. Send a direct Chess.com challenge with **Standard**, **Rated**, **15 minutes**, **0 increment**, and the color shown in Fixtures. Play the second game with reversed colors before the deadline. No tournament registration or score submission is needed.
 
 The **first eligible completed game for each ordered White/Black pairing** counts. All qualifying public games between roster members can count, including games outside the club. Use a different time control for practice. Later rematches in the same color do not replace results. Games are ordered by completion timestamp, then URL for deterministic ties. Aborted games and unrecognized result combinations do not count.
 

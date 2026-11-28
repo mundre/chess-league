@@ -10,7 +10,7 @@ from refresh import refresh, fetch
 CONFIG = {'roster':['Alice','Bob','Carol'], 'name':'Test', 'timezone':'America/Los_Angeles', 'start_date':'2026-11-28','end_date':'2027-02-28','excluded_games':[]}
 START, END = bounds(CONFIG)
 def game(number=1, white='Alice', black='Bob', wr='win', br='resigned', end=START):
-    return {'url':f'https://www.chess.com/game/live/{number}', 'white':{'username':white,'result':wr},'black':{'username':black,'result':br},'end_time':end,'time_control':'1200','time_class':'rapid','rated':True,'rules':'chess'}
+    return {'url':f'https://www.chess.com/game/live/{number}', 'white':{'username':white,'result':wr},'black':{'username':black,'result':br},'end_time':end,'time_control':'900','time_class':'rapid','rated':True,'rules':'chess'}
 class LeagueTests(unittest.TestCase):
     def test_pacific_boundaries(self):
         self.assertEqual(START, int(datetime(2026,11,28,8,tzinfo=timezone.utc).timestamp()))
@@ -18,12 +18,12 @@ class LeagueTests(unittest.TestCase):
         for t,expected in [(START-1,0),(START,1),(END-1,1),(END,0)]:
             self.assertEqual(calculate(CONFIG,[game(end=t)])['completed_games'],expected)
     def test_filters(self):
-        for field,value in [('time_control','1200+1'),('time_control','600'),('rated',False),('rated','true'),('rules','chess960'),('time_class','blitz'),('url','javascript:alert(1)')]:
+        for field,value in [('time_control','1200'),('time_control','1200+0'),('time_control','900+1'),('time_control','600'),('rated',False),('rated','true'),('rules','chess960'),('time_class','blitz'),('url','javascript:alert(1)')]:
             g=game();g[field]=value
             with self.subTest(field=field,value=value): self.assertEqual(calculate(CONFIG,[g])['completed_games'],0)
         self.assertEqual(calculate(CONFIG,[game(white='Outsider')])['completed_games'],0)
         self.assertEqual(calculate(CONFIG,[game(black='Alice')])['completed_games'],0)
-        g=game();g['time_control']='1200+0'
+        g=game();g['time_control']='900+0'
         self.assertEqual(calculate(CONFIG,[g])['completed_games'],1)
     def test_first_color_and_deduplication(self):
         early=game(2,white='alice',black='BOB',end=START+10);later=game(3,end=START+20)

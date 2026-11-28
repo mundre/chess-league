@@ -59,7 +59,7 @@ def calculate(config, games):
             if (white == black or white not in roster or black not in roster
                 or not GAME_URL.fullmatch(url) or url in excluded
                 or g.get('rated') is not True or g.get('rules') != 'chess'
-                or g.get('time_class') != 'rapid' or g.get('time_control') not in ('1200', '1200+0')
+                or g.get('time_class') != 'rapid' or g.get('time_control') not in ('900', '900+0')
                 or not start <= g['end_time'] < end or score(g) is None):
                 continue
             eligible[url] = {'url': url, 'white': roster[white], 'black': roster[black],
