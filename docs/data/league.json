@@ -11,7 +11,7 @@
     "roster_source": "Public club membership snapshot on 2026-11-28; organizer may explicitly add participants.",
     "excluded_games": []
   },
-  "updated_at": "2026-12-09T18:52:19.947194+00:00",
+  "updated_at": "2026-12-10T08:14:37.890623+00:00",
   "sources": [
     "https://api.chess.com/pub/player/captainmundre/games/2026/11",
     "https://api.chess.com/pub/player/captainmundre/games/2026/12"
