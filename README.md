@@ -4,6 +4,23 @@ Automated [Chess.com club](https://www.chess.com/club/khukuri-chess-club) league
 
 **Season:** November 28, 2026 through February 28, 2027, inclusive in `America/Los_Angeles`. **Games:** rated standard rapid, 15+0 or 15+10 (15 minutes with either 0 or 10 seconds added per move). **Format:** double round robin, two games per opponent with random colors, flexible scheduling.
 
+## Player quick start
+
+| Setting | League rule |
+| --- | --- |
+| Season | November 28, 2026–February 28, 2027, inclusive, Pacific time |
+| Game type | Rated Standard Rapid on Chess.com |
+| Accepted clocks | **15+0** (15 minutes, no increment) or **15+10** (15 minutes, 10 seconds added per move) |
+| Colors | Choose **Random** for every challenge; the same color twice is allowed |
+| Games per opponent | **Two in total**, combining both accepted time controls |
+| Official results | The first two eligible completed games between each pair count |
+| League table | [Standings, fixtures, results and crosstable](https://mundre.github.io/chess-league/) |
+| Updates | Automatic refresh scheduled every 15 minutes; publication may be delayed |
+
+Agree on either accepted clock with your opponent before sending the challenge. You may play both games at 15+0, both at 15+10, or one of each. There is no separate two-game allowance for each clock. Complete both games before the season cutoff; no score submission is needed.
+
+For practice, use a time control **other than both 15+0 and 15+10**, since either accepted clock can automatically count toward the league.
+
 ## Enable GitHub Pages (one time)
 
 1. Open [Settings → Pages](https://github.com/mundre/chess-league/settings/pages).
@@ -30,7 +47,7 @@ Keep the roster stable once everyone has joined. Removing a player removes their
 
 Arrange a game with each roster opponent. Send a direct Chess.com challenge with **Standard**, **Rated**, **15 minutes**, **0 or 10 seconds increment**, and **Random** color. Play both games before the deadline; the same color may occur twice. No tournament registration or score submission is needed.
 
-The **first two eligible completed games between each pair, regardless of colors,** count. Select Random color in each Chess.com challenge; the API reports actual colors but cannot verify how the challenge color was selected. All qualifying public games between roster members can count, including games outside the club. Use a different time control for practice. Later games beyond the first two do not replace results. Games are ordered by completion timestamp, then URL for deterministic ties. Aborted games and unrecognized result combinations do not count.
+The **first two eligible completed games between each pair, regardless of colors,** count. Select Random color in each Chess.com challenge; the API reports actual colors but cannot verify how the challenge color was selected. All qualifying public games between roster members can count, including games outside the club. For practice, avoid both 15+0 and 15+10; use another time control. Later games beyond the first two do not replace results. Games are ordered by completion timestamp, then URL for deterministic ties. Aborted games and unrecognized result combinations do not count.
 
 Eligibility uses **completion time**, not start time: `2026-11-28T08:00:00Z <= end_time < 2027-03-01T08:00:00Z`. February 28 Pacific games finishing on March 1 UTC are included; games finishing after midnight Pacific are excluded.
 
