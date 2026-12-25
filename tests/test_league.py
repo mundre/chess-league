@@ -18,13 +18,21 @@ class LeagueTests(unittest.TestCase):
         for t,expected in [(START-1,0),(START,1),(END-1,1),(END,0)]:
             self.assertEqual(calculate(CONFIG,[game(end=t)])['completed_games'],expected)
     def test_filters(self):
-        for field,value in [('time_control','1200'),('time_control','1200+0'),('time_control','900+1'),('time_control','600'),('rated',False),('rated','true'),('rules','chess960'),('time_class','blitz'),('url','javascript:alert(1)')]:
+        for field,value in [('time_control','1200'),('time_control','1200+0'),('time_control','900+1'),('time_control','900+5'),('time_control','900+15'),('time_control','600'),('rated',False),('rated','true'),('rules','chess960'),('time_class','blitz'),('url','javascript:alert(1)')]:
             g=game();g[field]=value
             with self.subTest(field=field,value=value): self.assertEqual(calculate(CONFIG,[g])['completed_games'],0)
         self.assertEqual(calculate(CONFIG,[game(white='Outsider')])['completed_games'],0)
         self.assertEqual(calculate(CONFIG,[game(black='Alice')])['completed_games'],0)
-        g=game();g['time_control']='900+0'
-        self.assertEqual(calculate(CONFIG,[g])['completed_games'],1)
+        for control in ('900', '900+0', '900+10'):
+            with self.subTest(control=control):
+                g=game();g['time_control']=control
+                self.assertEqual(calculate(CONFIG,[g])['completed_games'],1)
+    def test_mixed_time_controls_share_pair_limit(self):
+        games=[game(i+1,end=START+i) for i in range(3)]
+        games[1]['time_control']='900+10'
+        result=calculate(CONFIG,games)
+        self.assertEqual([g['url'] for g in result['results']], [games[0]['url'],games[1]['url']])
+        self.assertEqual(len(result['extra_games']),1)
     def test_first_two_same_color_and_deduplication(self):
         early=game(2,white='alice',black='BOB',end=START+10);later=game(3,end=START+20)
         reverse=game(4,white='Bob',black='Alice',end=START+30)
