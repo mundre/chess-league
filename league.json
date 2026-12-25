@@ -4,7 +4,15 @@
   "timezone": "America/Los_Angeles",
   "start_date": "2026-11-28",
   "end_date": "2027-03-31",
-  "roster": ["captainmundre"],
-  "roster_source": "Public club membership snapshot on 2026-11-28; organizer may explicitly add participants.",
-  "excluded_games": []
+  "roster": [
+    "captainmundre",
+    "bailey-ranch",
+    "bobbykant",
+    "deeprai57",
+    "poudel63",
+    "shree419"
+  ],
+  "roster_source": "Automatically enroll Chess.com club members; retain all enrolled season players.",
+  "excluded_games": [],
+  "roster_mode": "club_auto_add"
 }

@@ -30,18 +30,17 @@ For practice, use a time control **other than both 15+0 and 15+10**, since eithe
 
 No Chess.com keys or passwords are needed. The workflow uses the built-in `GITHUB_TOKEN` and declares contents-write and Pages-write permissions. If repository policy blocks these, an administrator must permit them. If refresh passes but deploy says Pages is not enabled, perform steps 1–3. Use GitHub Actions as the Pages source, not a branch.
 
-## Add players later
+## Automatic player enrollment
 
-The full list **does not need to be ready now**. `league.json` is the explicit season roster, initially `captainmundre` (the only public member returned on November 28, 2026). Joining or leaving the club does not automatically change participation.
+Invite players to [Khukuri Chess Club on Chess.com](https://www.chess.com/club/khukuri-chess-club). Every successful refresh reads **all three** public membership groups (weekly, monthly and all-time), deduplicates usernames, and adds new members to the season roster automatically. No manual GitHub edit is needed.
 
-1. Open [league.json](https://github.com/mundre/chess-league/edit/main/league.json) and edit its `roster` array:
-   ```json
-   "roster": ["captainmundre", "another_chess_com_username"]
-   ```
-2. Use actual Chess.com usernames with no duplicates, ignoring capitalization. Commit to `main`.
-3. The push runs the workflow. Fixtures and standings rebuild, and eligible completed games are backfilled to the season start.
-
-Keep the roster stable once everyone has joined. Removing a player removes their games and recalculates opponents' scores. With fewer than two players, the site says **Awaiting more players**, shows zero fixtures, and does not claim the season is complete.
+- `roster_mode: "club_auto_add"` in `league.json` enables automatic enrollment.
+- New players get fixtures immediately on the next successful refresh, and eligible games are backfilled to the season start.
+- The first two eligible 15+0 / 15+10 games per pair count, including games played before enrollment within the season dates.
+- Once enrolled, a player stays in `roster` even if they leave the club. This preserves their games and opponents' scores.
+- Malformed, empty, or unavailable membership responses fail the refresh and preserve the last successful roster and site. Chess.com caches membership data, so enrollment may lag behind joining.
+- To freeze enrollment, change `roster_mode` to `manual`. The explicit `roster` remains available for organizer corrections. Removing a player recalculates results, so avoid doing so after play starts.
+- The workflow persists both `league.json` and generated data. GitHub Actions already runs the job; NucBox is not required.
 
 ## How members play
 
@@ -62,7 +61,7 @@ The website includes standings, per-player W/D/L and remaining games, fixtures, 
 ## Refresh and reliability
 
 - Actions requests monthly game archives **serially** at minutes 7, 22, 37, and 52 each hour (15-minute intervals). Pushes and manual runs also refresh.
-- It checks all season months through now, including the April UTC tail. This backfills late API publication and newly added roster players. It never automatically changes the roster from club membership.
+- It checks all season months through now, including the April UTC tail. This backfills late API publication and newly enrolled club members. It also automatically enrolls new club members while retaining existing season participants.
 - Every response must succeed and validate before generated data is replaced. Transient failures retry; persistent failures fail the run, preserving the last successful site and timestamp. Check Actions for failures.
 - The workflow commits the last successful data and deploys `docs/` directly via Pages Actions. The data commit uses `[skip ci]`; deployment happens in the same workflow. Successful refresh commits maintain repository activity during the season.
 - The browser reloads published JSON every five minutes, preserves the selected view/filter, and flags data over one hour old. This is not real-time: GitHub schedules may be delayed or dropped, and Chess.com caches responses.
