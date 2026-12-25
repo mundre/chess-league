@@ -4,14 +4,14 @@
     "club": "khukuri-chess-club",
     "timezone": "America/Los_Angeles",
     "start_date": "2026-11-28",
-    "end_date": "2027-02-28",
+    "end_date": "2027-03-31",
     "roster": [
       "captainmundre"
     ],
     "roster_source": "Public club membership snapshot on 2026-11-28; organizer may explicitly add participants.",
     "excluded_games": []
   },
-  "updated_at": "2026-12-25T19:42:24.388029+00:00",
+  "updated_at": "2026-12-25T19:45:08.566724+00:00",
   "sources": [
     "https://api.chess.com/pub/player/captainmundre/games/2026/11",
     "https://api.chess.com/pub/player/captainmundre/games/2026/12"
