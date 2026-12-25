@@ -2,13 +2,13 @@
 
 Automated [Chess.com club](https://www.chess.com/club/khukuri-chess-club) league. Website: https://mundre.github.io/chess-league/
 
-**Season:** November 28, 2026 through February 28, 2027, inclusive in `America/Los_Angeles`. **Games:** rated standard rapid, 15+0 or 15+10 (15 minutes with either 0 or 10 seconds added per move). **Format:** double round robin, two games per opponent with random colors, flexible scheduling.
+**Season:** November 28, 2026 through March 31, 2027, inclusive in `America/Los_Angeles`. **Games:** rated standard rapid, 15+0 or 15+10 (15 minutes with either 0 or 10 seconds added per move). **Format:** double round robin, two games per opponent with random colors, flexible scheduling.
 
 ## Player quick start
 
 | Setting | League rule |
 | --- | --- |
-| Season | November 28, 2026–February 28, 2027, inclusive, Pacific time |
+| Season | November 28, 2026–March 31, 2027, inclusive, Pacific time |
 | Game type | Rated Standard Rapid on Chess.com |
 | Accepted clocks | **15+0** (15 minutes, no increment) or **15+10** (15 minutes, 10 seconds added per move) |
 | Colors | Choose **Random** for every challenge; the same color twice is allowed |
@@ -49,7 +49,7 @@ Arrange a game with each roster opponent. Send a direct Chess.com challenge with
 
 The **first two eligible completed games between each pair, regardless of colors,** count. Select Random color in each Chess.com challenge; the API reports actual colors but cannot verify how the challenge color was selected. All qualifying public games between roster members can count, including games outside the club. For practice, avoid both 15+0 and 15+10; use another time control. Later games beyond the first two do not replace results. Games are ordered by completion timestamp, then URL for deterministic ties. Aborted games and unrecognized result combinations do not count.
 
-Eligibility uses **completion time**, not start time: `2026-11-28T08:00:00Z <= end_time < 2027-03-01T08:00:00Z`. February 28 Pacific games finishing on March 1 UTC are included; games finishing after midnight Pacific are excluded.
+Eligibility uses **completion time**, not start time: `2026-11-28T08:00:00Z <= end_time < 2027-04-01T07:00:00Z`. March 31 Pacific games finishing on April 1 UTC are included; games finishing after midnight Pacific are excluded.
 
 ## Scoring and corrections
 
@@ -62,11 +62,11 @@ The website includes standings, per-player W/D/L and remaining games, fixtures, 
 ## Refresh and reliability
 
 - Actions requests monthly game archives **serially** at minutes 7, 22, 37, and 52 each hour (15-minute intervals). Pushes and manual runs also refresh.
-- It checks all season months through now, including the March UTC tail. This backfills late API publication and newly added roster players. It never automatically changes the roster from club membership.
+- It checks all season months through now, including the April UTC tail. This backfills late API publication and newly added roster players. It never automatically changes the roster from club membership.
 - Every response must succeed and validate before generated data is replaced. Transient failures retry; persistent failures fail the run, preserving the last successful site and timestamp. Check Actions for failures.
 - The workflow commits the last successful data and deploys `docs/` directly via Pages Actions. The data commit uses `[skip ci]`; deployment happens in the same workflow. Successful refresh commits maintain repository activity during the season.
 - The browser reloads published JSON every five minutes, preserves the selected view/filter, and flags data over one hour old. This is not real-time: GitHub schedules may be delayed or dropped, and Chess.com caches responses.
-- Scheduled API fetch/deploy stops three days after the cutoff: March 4, 2027 at 12:00 a.m. Pacific. Pushes/manual runs still work. GitHub can disable public-repository schedules after 60 days without repository activity; re-enable in Actions if needed.
+- Scheduled API fetch/deploy stops three days after the cutoff: April 4, 2027 at 12:00 a.m. Pacific. Pushes/manual runs still work. GitHub can disable public-repository schedules after 60 days without repository activity; re-enable in Actions if needed.
 - No external packages, server, database, or secrets are required. Usernames and game links are public.
 
 References: [Chess.com API](https://www.chess.com/news/view/published-data-api), [GitHub schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), [Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

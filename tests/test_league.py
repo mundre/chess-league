@@ -7,14 +7,14 @@ from unittest.mock import patch, MagicMock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from league import bounds, calculate, months, score
 from refresh import refresh, fetch
-CONFIG = {'roster':['Alice','Bob','Carol'], 'name':'Test', 'timezone':'America/Los_Angeles', 'start_date':'2026-11-28','end_date':'2027-02-28','excluded_games':[]}
+CONFIG = {'roster':['Alice','Bob','Carol'], 'name':'Test', 'timezone':'America/Los_Angeles', 'start_date':'2026-11-28','end_date':'2027-03-31','excluded_games':[]}
 START, END = bounds(CONFIG)
 def game(number=1, white='Alice', black='Bob', wr='win', br='resigned', end=START):
     return {'url':f'https://www.chess.com/game/live/{number}', 'white':{'username':white,'result':wr},'black':{'username':black,'result':br},'end_time':end,'time_control':'900','time_class':'rapid','rated':True,'rules':'chess'}
 class LeagueTests(unittest.TestCase):
     def test_pacific_boundaries(self):
         self.assertEqual(START, int(datetime(2026,11,28,8,tzinfo=timezone.utc).timestamp()))
-        self.assertEqual(END, int(datetime(2027,3,1,8,tzinfo=timezone.utc).timestamp()))
+        self.assertEqual(END, int(datetime(2027,4,1,7,tzinfo=timezone.utc).timestamp()))
         for t,expected in [(START-1,0),(START,1),(END-1,1),(END,0)]:
             self.assertEqual(calculate(CONFIG,[game(end=t)])['completed_games'],expected)
     def test_filters(self):
@@ -79,7 +79,7 @@ class LeagueTests(unittest.TestCase):
         self.assertEqual(rows[0]['points'],.5);self.assertEqual(rows[0]['draws'],1)
         self.assertEqual(rows[0]['sonneborn_berger'],.25)
     def test_months(self):
-        self.assertEqual(list(months(CONFIG,datetime(2027,4,1,tzinfo=timezone.utc))),['2026/11','2026/12','2027/01','2027/02','2027/03'])
+        self.assertEqual(list(months(CONFIG,datetime(2027,4,2,tzinfo=timezone.utc))),['2026/11','2026/12','2027/01','2027/02','2027/03','2027/04'])
         self.assertEqual(list(months(CONFIG,datetime(2026,11,28,tzinfo=timezone.utc))),['2026/11'])
         self.assertEqual(list(months(CONFIG,datetime(2026,10,1,tzinfo=timezone.utc))),[])
     def test_roster(self):
