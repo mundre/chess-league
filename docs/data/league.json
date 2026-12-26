@@ -17,7 +17,7 @@
     "excluded_games": [],
     "roster_mode": "club_auto_add"
   },
-  "updated_at": "2026-12-26T13:41:49.959930+00:00",
+  "updated_at": "2026-12-26T18:29:03.423632+00:00",
   "sources": [
     "https://api.chess.com/pub/club/khukuri-chess-club/members",
     "https://api.chess.com/pub/player/captainmundre/games/2026/11",
