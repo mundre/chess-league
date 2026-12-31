@@ -11,13 +11,14 @@
       "bobbykant",
       "deeprai57",
       "poudel63",
-      "shree419"
+      "shree419",
+      "piysub"
     ],
     "roster_source": "Automatically enroll Chess.com club members; retain all enrolled season players.",
     "excluded_games": [],
     "roster_mode": "club_auto_add"
   },
-  "updated_at": "2026-12-30T22:59:28.993674+00:00",
+  "updated_at": "2026-12-31T03:39:05.510187+00:00",
   "sources": [
     "https://api.chess.com/pub/club/khukuri-chess-club/members",
     "https://api.chess.com/pub/player/captainmundre/games/2026/11",
@@ -31,7 +32,9 @@
     "https://api.chess.com/pub/player/poudel63/games/2026/11",
     "https://api.chess.com/pub/player/poudel63/games/2026/12",
     "https://api.chess.com/pub/player/shree419/games/2026/11",
-    "https://api.chess.com/pub/player/shree419/games/2026/12"
+    "https://api.chess.com/pub/player/shree419/games/2026/12",
+    "https://api.chess.com/pub/player/piysub/games/2026/11",
+    "https://api.chess.com/pub/player/piysub/games/2026/12"
   ],
   "standings": [
     {
@@ -44,7 +47,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 10
+      "remaining": 12
     },
     {
       "player": "bobbykant",
@@ -56,7 +59,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 10
+      "remaining": 12
     },
     {
       "player": "captainmundre",
@@ -68,7 +71,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 10
+      "remaining": 12
     },
     {
       "player": "deeprai57",
@@ -80,7 +83,19 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 10
+      "remaining": 12
+    },
+    {
+      "player": "piysub",
+      "played": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "points": 0,
+      "head_to_head": 0,
+      "sonneborn_berger": 0,
+      "rank": 1,
+      "remaining": 12
     },
     {
       "player": "poudel63",
@@ -92,7 +107,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 10
+      "remaining": 12
     },
     {
       "player": "shree419",
@@ -104,7 +119,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 10
+      "remaining": 12
     }
   ],
   "fixtures": [
@@ -190,6 +205,22 @@
     },
     {
       "players": [
+        "captainmundre",
+        "piysub"
+      ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "captainmundre",
+        "piysub"
+      ],
+      "number": 2,
+      "game": null
+    },
+    {
+      "players": [
         "bailey-ranch",
         "bobbykant"
       ],
@@ -254,6 +285,22 @@
     },
     {
       "players": [
+        "bailey-ranch",
+        "piysub"
+      ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "bailey-ranch",
+        "piysub"
+      ],
+      "number": 2,
+      "game": null
+    },
+    {
+      "players": [
         "bobbykant",
         "deeprai57"
       ],
@@ -302,6 +349,22 @@
     },
     {
       "players": [
+        "bobbykant",
+        "piysub"
+      ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "bobbykant",
+        "piysub"
+      ],
+      "number": 2,
+      "game": null
+    },
+    {
+      "players": [
         "deeprai57",
         "poudel63"
       ],
@@ -334,6 +397,22 @@
     },
     {
       "players": [
+        "deeprai57",
+        "piysub"
+      ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "deeprai57",
+        "piysub"
+      ],
+      "number": 2,
+      "game": null
+    },
+    {
+      "players": [
         "poudel63",
         "shree419"
       ],
@@ -344,6 +423,38 @@
       "players": [
         "poudel63",
         "shree419"
+      ],
+      "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "poudel63",
+        "piysub"
+      ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "poudel63",
+        "piysub"
+      ],
+      "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "shree419",
+        "piysub"
+      ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "shree419",
+        "piysub"
       ],
       "number": 2,
       "game": null
@@ -372,6 +483,10 @@
       "shree419": {
         "points": 0,
         "played": 0
+      },
+      "piysub": {
+        "points": 0,
+        "played": 0
       }
     },
     "bailey-ranch": {
@@ -393,6 +508,10 @@
         "played": 0
       },
       "shree419": {
+        "points": 0,
+        "played": 0
+      },
+      "piysub": {
         "points": 0,
         "played": 0
       }
@@ -418,6 +537,10 @@
       "shree419": {
         "points": 0,
         "played": 0
+      },
+      "piysub": {
+        "points": 0,
+        "played": 0
       }
     },
     "deeprai57": {
@@ -439,6 +562,10 @@
         "played": 0
       },
       "shree419": {
+        "points": 0,
+        "played": 0
+      },
+      "piysub": {
         "points": 0,
         "played": 0
       }
@@ -464,6 +591,10 @@
       "shree419": {
         "points": 0,
         "played": 0
+      },
+      "piysub": {
+        "points": 0,
+        "played": 0
       }
     },
     "shree419": {
@@ -487,10 +618,41 @@
         "points": 0,
         "played": 0
       },
-      "shree419": null
+      "shree419": null,
+      "piysub": {
+        "points": 0,
+        "played": 0
+      }
+    },
+    "piysub": {
+      "captainmundre": {
+        "points": 0,
+        "played": 0
+      },
+      "bailey-ranch": {
+        "points": 0,
+        "played": 0
+      },
+      "bobbykant": {
+        "points": 0,
+        "played": 0
+      },
+      "deeprai57": {
+        "points": 0,
+        "played": 0
+      },
+      "poudel63": {
+        "points": 0,
+        "played": 0
+      },
+      "shree419": {
+        "points": 0,
+        "played": 0
+      },
+      "piysub": null
     }
   },
   "extra_games": [],
-  "total_games": 30,
+  "total_games": 42,
   "completed_games": 0
 }
