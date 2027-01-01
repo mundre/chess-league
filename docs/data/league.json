@@ -18,23 +18,30 @@
     "excluded_games": [],
     "roster_mode": "club_auto_add"
   },
-  "updated_at": "2026-12-31T19:06:26.339108+00:00",
+  "updated_at": "2027-01-01T00:26:14.842250+00:00",
   "sources": [
     "https://api.chess.com/pub/club/khukuri-chess-club/members",
     "https://api.chess.com/pub/player/captainmundre/games/2026/11",
     "https://api.chess.com/pub/player/captainmundre/games/2026/12",
+    "https://api.chess.com/pub/player/captainmundre/games/2027/01",
     "https://api.chess.com/pub/player/bailey-ranch/games/2026/11",
     "https://api.chess.com/pub/player/bailey-ranch/games/2026/12",
+    "https://api.chess.com/pub/player/bailey-ranch/games/2027/01",
     "https://api.chess.com/pub/player/bobbykant/games/2026/11",
     "https://api.chess.com/pub/player/bobbykant/games/2026/12",
+    "https://api.chess.com/pub/player/bobbykant/games/2027/01",
     "https://api.chess.com/pub/player/deeprai57/games/2026/11",
     "https://api.chess.com/pub/player/deeprai57/games/2026/12",
+    "https://api.chess.com/pub/player/deeprai57/games/2027/01",
     "https://api.chess.com/pub/player/poudel63/games/2026/11",
     "https://api.chess.com/pub/player/poudel63/games/2026/12",
+    "https://api.chess.com/pub/player/poudel63/games/2027/01",
     "https://api.chess.com/pub/player/shree419/games/2026/11",
     "https://api.chess.com/pub/player/shree419/games/2026/12",
+    "https://api.chess.com/pub/player/shree419/games/2027/01",
     "https://api.chess.com/pub/player/piysub/games/2026/11",
-    "https://api.chess.com/pub/player/piysub/games/2026/12"
+    "https://api.chess.com/pub/player/piysub/games/2026/12",
+    "https://api.chess.com/pub/player/piysub/games/2027/01"
   ],
   "standings": [
     {
