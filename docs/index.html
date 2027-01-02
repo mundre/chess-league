@@ -1,12 +1,42 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Khukuri Chess Club rapid league standings, fixtures and results."><title>Khukuri Chess Club · Blitz & Rapid League</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khukuri Chess Club Blitz and Rapid standings, fixtures and results.">
+  <title>Khukuri Chess Club · Blitz &amp; Rapid</title>
+  <link rel="icon" href="club-logo.jpg">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
+</head>
 <body>
-<header><a class="brand" href="#">♞ <span>KHUKURI <small>CHESS CLUB</small></span></a><a href="https://www.chess.com/club/khukuri-chess-club">Club on Chess.com</a></header>
-<main><section class="hero"><div><p class="eyebrow">2027 SEASON · BLITZ & RAPID LEAGUES</p><h1>Every move.<br>Every point.</h1><p class="intro">A season of friendly rivalry. Play everyone twice,<br class="desktop"> let chance choose your colors, and make your mark.</p><div class="chips"><span>Blitz & Rapid</span><span>Rated standard</span><span>Double round robin</span></div></div><aside class="season"><span class="eyebrow">THE SEASON</span><h2>Jan 1, 2027<br><span>through</span> May 31, 2027</h2><p>Inclusive dates · Pacific time</p><hr><p id="season-state">Loading league…</p><p class="muted">Schedule games with your opponents at a time that works for you.</p></aside></section>
-<section class="stats" aria-label="League progress"><div><strong id="players">—</strong><span>Players</span></div><div><strong id="played">—</strong><span>Games completed</span></div><div><strong id="remaining">—</strong><span>Games remaining</span></div><div><strong id="progress">—</strong><span>Season completion</span></div></section>
-<p id="notice" class="notice" role="status">Loading the latest league data…</p>
-<section class="rules-summary"><h2>League rules · January 1–May 31, 2027</h2><p><strong>Blitz:</strong> 3 minutes (3+0), 3+2, or 5 minutes (5+0).</p><p><strong>Rapid:</strong> 10 minutes (10+0), 10+5, 15 minutes (15+0), or 15+10.</p><p>Rated Standard games between club members. Two counted games per opponent <strong>in each leaderboard</strong>; the first two eligible completed games count across that category’s clocks. Choose Random colors. Win 1 · Draw ½ · Loss 0. Games must finish within the inclusive season dates, Pacific time.</p></section><div class="workspace"><nav aria-label="League views"><button type="button" class="active" data-view="standings" aria-pressed="true">Standings</button><button type="button" data-view="fixtures" aria-pressed="false">Fixtures</button><button type="button" data-view="results" aria-pressed="false">Results</button><button type="button" data-view="crosstable" aria-pressed="false">Crosstable</button><button type="button" data-view="rules" aria-pressed="false">How to play</button></nav><label>Category <select id="division-filter"><option value="rapid">Rapid</option><option value="blitz">Blitz</option></select></label><label id="filter-wrap" hidden>Player <select id="player-filter"><option value="">All players</option></select></label></div>
-<section id="content" aria-live="polite"></section>
-<footer><p id="updated">Last successful refresh: waiting for data</p><p>Refresh scheduled every 15 minutes. API caching and GitHub scheduling may delay results.</p><a href="https://github.com/mundre/chess-league">League source & organizer guide</a></footer></main>
-</body></html>
+<main>
+  <header class="masthead">
+    <img src="club-logo.jpg" width="64" height="64" alt="">
+    <div><h1>Khukuri Chess Club</h1><p>January 1–May 31, 2027 · Pacific time</p></div>
+    <a class="club-link" href="https://www.chess.com/club/khukuri-chess-club">Chess.com club</a>
+  </header>
+  <div class="workspace">
+    <nav aria-label="League views">
+      <button type="button" class="active" data-view="standings" aria-pressed="true">Standings</button>
+      <button type="button" data-view="fixtures" aria-pressed="false">Fixtures</button>
+      <button type="button" data-view="results" aria-pressed="false">Results</button>
+      <button type="button" data-view="crosstable" aria-pressed="false">Crosstable</button>
+      <a href="#rules">Rules</a>
+    </nav>
+    <label id="division-wrap" hidden>Format <select id="division-filter"><option value="rapid">Rapid</option><option value="blitz">Blitz</option></select></label>
+    <label id="filter-wrap" hidden>Player <select id="player-filter"><option value="">All players</option></select></label>
+  </div>
+  <p id="notice" class="notice" role="status">Loading standings…</p>
+  <section id="content" aria-live="polite"></section>
+  <section class="rules-summary" id="rules">
+    <h2>Rules</h2>
+    <p><strong>Blitz:</strong> 3+0, 3+2, 5+0. <strong>Rapid:</strong> 10+0, 10+5, 15+0, 15+10.</p>
+    <p>Play rated Standard games with random colors against league members. Finish by the end of May 31, Pacific time.</p>
+    <p>The latest three eligible games per opponent count in each format. A fourth Blitz game replaces the oldest counted Blitz game. Rapid works the same way.</p>
+    <p>Win 1 · Draw ½ · Loss 0. Ties use head-to-head, then Sonneborn–Berger.</p>
+  </section>
+  <footer><p id="updated">Waiting for the latest refresh</p><p>Results refresh automatically every 15 minutes.</p><a href="https://github.com/mundre/chess-league">Organizer guide</a></footer>
+</main>
+</body>
+</html>

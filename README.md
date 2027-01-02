@@ -15,13 +15,13 @@ A clock such as 3+2 means three minutes per player with two seconds added after 
 
 - Play other enrolled club members on Chess.com; choose **Standard**, **Rated**, an accepted clock, and **Random** colors.
 - Each category has its own standings, fixtures, results and crosstable. Scores never transfer between categories.
-- Play **two games per opponent in each category**. The first two eligible completed games across that category's accepted clocks count, even if both have the same colors. You may mix clocks within a category; there is no separate two-game allowance per clock.
+- The **latest three eligible completed games per opponent** count in each format. Blitz and Rapid each have their own three-game limit. A new eligible game replaces the oldest counted game in its format once the pair has played three. Players can mix clocks within a format.
 - Win **1**, draw **½**, loss **0**. Ties use head-to-head among players tied on points, then Sonneborn–Berger. Exact ties share rank. No automatic forfeits.
 - All games must finish within the season: `2027-01-01T08:00:00Z <= end_time < 2027-06-01T07:00:00Z`. May 31 Pacific games finishing on June 1 UTC count until midnight Pacific.
 - No score submission is needed. Avoid **all listed clocks** for practice against members, since qualifying games count automatically.
 - Completed games from the previous season, before January 1, are excluded.
 
-Both leaderboards and the rules appear on the same website. Select **Blitz** or **Rapid** to inspect that category's fixtures, results and progress.
+Both leaderboards and the rules appear on the same website. Select **Blitz** or **Rapid** in Fixtures, Results, or Crosstable.
 
 ## Enable GitHub Pages (one time)
 
@@ -38,7 +38,7 @@ Invite players to [Khukuri Chess Club on Chess.com](https://www.chess.com/club/k
 
 - `roster_mode: "club_auto_add"` in `league.json` enables automatic enrollment.
 - New players get fixtures immediately on the next successful refresh, and eligible games are backfilled to the season start.
-- The first two eligible games per pair in each category count, including games played before enrollment within the season dates.
+- The latest three eligible games per pair in each category count, including games played before enrollment within the season dates.
 - Once enrolled, a player stays in `roster` even if they leave the club. This preserves their games and opponents' scores.
 - Malformed, empty, or unavailable membership responses fail the refresh and preserve the last successful roster and site. Chess.com caches membership data, so enrollment may lag behind joining.
 - To freeze enrollment, change `roster_mode` to `manual`. The explicit `roster` remains available for organizer corrections. Removing a player recalculates results, so avoid doing so after play starts.

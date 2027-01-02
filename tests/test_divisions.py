@@ -21,12 +21,28 @@ class DivisionTests(unittest.TestCase):
         for clock,category in [('180+1','blitz'),('300+2','blitz'),('60','bullet'),('600+10','rapid'),('1200','rapid'),('180','rapid'),('600','blitz')]:
             for board in ['blitz','rapid']:
                 self.assertEqual(calculate(self.config(),[self.sample(clock,category)],board)['completed_games'],0)
-    def test_independent_two_game_limits(self):
-        games=[self.sample('180','blitz',1),self.sample('180+2','blitz',2),self.sample('300','blitz',3),self.sample('600','rapid',4),self.sample('900+10','rapid',5),self.sample('900','rapid',6)]
-        data=refresh(self.config(),datetime(2027,1,2,tzinfo=timezone.utc),lambda url:{'games':games})
-        for board in data['leaderboards'].values():
-            self.assertEqual(board['completed_games'],2);self.assertEqual(len(board['extra_games']),1)
-            self.assertEqual(board['standings'][0]['points'],2)
+    def test_each_format_keeps_its_latest_three(self):
+        games = []
+        for category, clocks in {
+            'blitz': ['180', '180+2', '300', '180'],
+            'rapid': ['600', '900+10', '900', '600+5'],
+        }.items():
+            for index, clock in enumerate(clocks):
+                match = self.sample(clock, category, len(games) + 1)
+                match['end_time'] += index
+                if index == 0:
+                    match['white']['result'] = 'resigned'
+                    match['black']['result'] = 'win'
+                games.append(match)
+        data = refresh(self.config(), datetime(2027, 1, 2, tzinfo=timezone.utc),
+                       lambda url: {'games': list(reversed(games))})
+        for category, expected in [('blitz', games[1:4]), ('rapid', games[5:8])]:
+            board = data['leaderboards'][category]
+            self.assertEqual([g['url'] for g in board['results']], [g['url'] for g in expected])
+            self.assertEqual(len(board['extra_games']), 1)
+            self.assertEqual(board['standings'][0]['points'], 3)
+            self.assertEqual(board['crosstable']['Alice']['Bob'], {'points': 3, 'played': 3})
+
     def test_new_season_pacific_and_utc_tail(self):
         start,end=bounds(self.config())
         self.assertEqual(start,int(datetime(2027,1,1,8,tzinfo=timezone.utc).timestamp()))

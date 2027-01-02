@@ -25,7 +25,7 @@ class RosterSyncTests(unittest.TestCase):
             return {'weekly':[{'username':'Alice'},{'username':'Bob'}],'monthly':[],'all_time':[]} if url.endswith('/members') else {'games':[game()]}
         result=refresh(config,datetime(2026,11,29,tzinfo=timezone.utc),get)
         self.assertEqual(result['config']['roster'],['Alice','Bob'])
-        self.assertEqual(result['total_games'],2)
+        self.assertEqual(result['total_games'],3)
         self.assertEqual(result['completed_games'],1)
         self.assertEqual(len(result['sources']),3)
         self.assertTrue(calls[0].endswith('/members'))

@@ -46,6 +46,8 @@ def score(game):
     return None  # Aborted, unfinished, variants and unfamiliar codes never become draws.
 
 
+GAMES_PER_PAIR = 3
+
 DIVISIONS = {
     'blitz': {'name': 'Blitz', 'time_class': 'blitz', 'controls': ('180', '180+0', '180+2', '300', '300+0')},
     'rapid': {'name': 'Rapid', 'time_class': 'rapid', 'controls': ('600', '600+0', '600+5', '900', '900+0', '900+10')},
@@ -76,20 +78,24 @@ def calculate(config, games, division='rapid'):
     selected = {}
     extras = []
     results = []
-    for g in sorted(eligible.values(), key=lambda g: (g['end_time'], g['url'])):
+    for g in sorted(eligible.values(), key=lambda g: (g['end_time'], g['url']), reverse=True):
         key = tuple(sorted((g['white'], g['black'])))
         pair_games = selected.setdefault(key, [])
-        if len(pair_games) < 2:
+        if len(pair_games) < GAMES_PER_PAIR:
             pair_games.append(g)
             results.append(g)
         else:
             extras.append(g)
+    results.reverse()
+    extras.reverse()
+    for pair_games in selected.values():
+        pair_games.reverse()
     players = list(roster.values())
     fixtures = []
     for i, first in enumerate(players):
         for second in players[i+1:]:
             pair_games = selected.get(tuple(sorted((first, second))), [])
-            for slot in range(2):
+            for slot in range(GAMES_PER_PAIR):
                 fixtures.append({'players': [first, second], 'number': slot + 1,
                                  'game': pair_games[slot] if slot < len(pair_games) else None})
     rows = {p: {'player': p, 'played': 0, 'wins': 0, 'draws': 0, 'losses': 0,
@@ -112,7 +118,7 @@ def calculate(config, games, division='rapid'):
     for i, r in enumerate(standings, 1):
         key = (r['points'], r['head_to_head'], r['sonneborn_berger'])
         r['rank'] = standings[i-2]['rank'] if key == previous else i
-        r['remaining'] = 2 * max(0, len(roster)-1) - r['played']
+        r['remaining'] = GAMES_PER_PAIR * max(0, len(roster)-1) - r['played']
         previous = key
     cross = {p: {q: None if p == q else {'points': sum(g['white_score'] if g['white'] == p else g['black_score'] for g in results if {g['white'], g['black']} == {p, q}),
                                          'played': sum({g['white'], g['black']} == {p, q} for g in results)}

@@ -28,31 +28,31 @@ class LeagueTests(unittest.TestCase):
                 g=game();g['time_control']=control
                 self.assertEqual(calculate(CONFIG,[g])['completed_games'],1)
     def test_mixed_time_controls_share_pair_limit(self):
-        games=[game(i+1,end=START+i) for i in range(3)]
+        games=[game(i+1,end=START+i) for i in range(4)]
         games[1]['time_control']='900+10'
         result=calculate(CONFIG,games)
-        self.assertEqual([g['url'] for g in result['results']], [games[0]['url'],games[1]['url']])
+        self.assertEqual([g['url'] for g in result['results']], [g['url'] for g in games[1:]])
         self.assertEqual(len(result['extra_games']),1)
-    def test_first_two_same_color_and_deduplication(self):
+    def test_same_color_and_deduplication(self):
         early=game(2,white='alice',black='BOB',end=START+10);later=game(3,end=START+20)
         reverse=game(4,white='Bob',black='Alice',end=START+30)
         result=calculate(CONFIG,[later,early,reverse,copy.deepcopy(early)])
-        self.assertEqual([g['url'] for g in result['results']],[early['url'],later['url']])
-        self.assertEqual(len(result['extra_games']),1)
-        self.assertEqual(result['total_games'],6)
-        self.assertEqual(result['crosstable']['Alice']['Bob'],{'points':2,'played':2})
+        self.assertEqual([g['url'] for g in result['results']],[early['url'],later['url'],reverse['url']])
+        self.assertEqual(len(result['extra_games']),0)
+        self.assertEqual(result['total_games'],9)
+        self.assertEqual(result['crosstable']['Alice']['Bob'],{'points':2,'played':3})
         self.assertIsNone(result['crosstable']['Alice']['Alice'])
         pair = [f for f in result['fixtures'] if f['players'] == ['Alice','Bob']]
-        self.assertEqual([f['number'] for f in pair], [1,2])
+        self.assertEqual([f['number'] for f in pair], [1,2,3])
         self.assertTrue(all(f['game'] for f in pair))
         remaining = [f for f in result['fixtures'] if f['players'] == ['Alice','Carol']]
         self.assertTrue(all(f['game'] is None for f in remaining))
-        self.assertEqual(result['standings'][0]['remaining'],2)
-    def test_first_two_opposite_colors(self):
+        self.assertEqual(result['standings'][0]['remaining'],3)
+    def test_opposite_colors(self):
         games=[game(1),game(2,white='Bob',black='Alice',end=START+1),game(3,end=START+2)]
         data=calculate(CONFIG,games)
-        self.assertEqual([g['url'] for g in data['results']],[games[0]['url'],games[1]['url']])
-        self.assertEqual(data['crosstable']['Alice']['Bob'],{'points':1,'played':2})
+        self.assertEqual([g['url'] for g in data['results']],[g['url'] for g in games])
+        self.assertEqual(data['crosstable']['Alice']['Bob'],{'points':2,'played':3})
     def test_exclusion(self):
         config=copy.deepcopy(CONFIG);config['excluded_games']=[game()['url']]
         self.assertEqual(calculate(config,[game(),game(2)])['results'][0]['url'],game(2)['url'])
@@ -73,7 +73,7 @@ class LeagueTests(unittest.TestCase):
         rows=calculate(CONFIG,games[:2])['standings']
         self.assertEqual([r['player'] for r in rows],['Alice','Bob','Carol'])
         self.assertEqual([r['head_to_head'] for r in rows],[1,0,0])
-        self.assertEqual(rows[0]['wins'],1);self.assertEqual(rows[0]['remaining'],3)
+        self.assertEqual(rows[0]['wins'],1);self.assertEqual(rows[0]['remaining'],5)
     def test_draw(self):
         rows=calculate(CONFIG,[game(wr='agreed',br='agreed')])['standings']
         self.assertEqual(rows[0]['points'],.5);self.assertEqual(rows[0]['draws'],1)
