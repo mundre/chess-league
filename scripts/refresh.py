@@ -7,7 +7,7 @@ from pathlib import Path
 import time
 import urllib.error
 import urllib.request
-from league import calculate, months, validate
+from league import calculate, months, validate, bounds, DIVISIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENT = 'KhukuriChessLeague/1.0 (+https://github.com/mundre/chess-league)'
@@ -70,8 +70,11 @@ def refresh(config, now, get=fetch):
                 raise ValueError(f'Invalid games response: {url}')
             games.extend(payload['games'])
             requested.append(url)
+    boards = {key: calculate(config, games, key) for key in DIVISIONS}
+    start, end = bounds(config)
     return {'config': config, 'updated_at': now.isoformat(), 'sources': requested,
-            **calculate(config, games)}
+            'start_time': start, 'end_time': end, 'leaderboards': boards,
+            **boards['rapid']}
 
 
 def write_atomic(path, data):
@@ -93,7 +96,7 @@ def main():
     # No writes occur until every API response and calculation succeeds.
     write_atomic(ROOT / 'league.json', data['config'])
     write_atomic(ROOT / 'docs/data/league.json', data)
-    print(f"Refreshed {len(data['config']['roster'])} players; {data['completed_games']}/{data['total_games']} games")
+    print(f"Refreshed {len(data['config']['roster'])} players; Blitz {data['leaderboards']['blitz']['completed_games']}, Rapid {data['leaderboards']['rapid']['completed_games']} completed games")
 
 
 if __name__ == '__main__':

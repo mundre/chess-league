@@ -18,7 +18,7 @@ class LeagueTests(unittest.TestCase):
         for t,expected in [(START-1,0),(START,1),(END-1,1),(END,0)]:
             self.assertEqual(calculate(CONFIG,[game(end=t)])['completed_games'],expected)
     def test_filters(self):
-        for field,value in [('time_control','1200'),('time_control','1200+0'),('time_control','900+1'),('time_control','900+5'),('time_control','900+15'),('time_control','600'),('rated',False),('rated','true'),('rules','chess960'),('time_class','blitz'),('url','javascript:alert(1)')]:
+        for field,value in [('time_control','1200'),('time_control','1200+0'),('time_control','900+1'),('time_control','900+5'),('time_control','900+15'),('time_control','600+10'),('rated',False),('rated','true'),('rules','chess960'),('time_class','blitz'),('url','javascript:alert(1)')]:
             g=game();g[field]=value
             with self.subTest(field=field,value=value): self.assertEqual(calculate(CONFIG,[g])['completed_games'],0)
         self.assertEqual(calculate(CONFIG,[game(white='Outsider')])['completed_games'],0)

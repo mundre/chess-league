@@ -1,25 +1,27 @@
-# Khukuri Chess Club
+# Khukuri Chess Club · Blitz & Rapid
 
-Automated [Chess.com club](https://www.chess.com/club/khukuri-chess-club) league. Website: https://mundre.github.io/chess-league/
+[League website: standings, fixtures, results and rules](https://mundre.github.io/chess-league/) · [Chess.com club](https://www.chess.com/club/khukuri-chess-club)
 
-**Season:** November 28, 2026 through March 31, 2027, inclusive in `America/Los_Angeles`. **Games:** rated standard rapid, 15+0 or 15+10 (15 minutes with either 0 or 10 seconds added per move). **Format:** double round robin, two games per opponent with random colors, flexible scheduling.
+## Season and player rules
 
-## Player quick start
+**January 1, 2027–May 31, 2027**, inclusive, Pacific time (`America/Los_Angeles`).
 
-| Setting | League rule |
+| Leaderboard | Accepted rated Standard clocks |
 | --- | --- |
-| Season | November 28, 2026–March 31, 2027, inclusive, Pacific time |
-| Game type | Rated Standard Rapid on Chess.com |
-| Accepted clocks | **15+0** (15 minutes, no increment) or **15+10** (15 minutes, 10 seconds added per move) |
-| Colors | Choose **Random** for every challenge; the same color twice is allowed |
-| Games per opponent | **Two in total**, combining both accepted time controls |
-| Official results | The first two eligible completed games between each pair count |
-| League table | [Standings, fixtures, results and crosstable](https://mundre.github.io/chess-league/) |
-| Updates | Automatic refresh scheduled every 15 minutes; publication may be delayed |
+| **Blitz** | **3+0**, **3+2**, **5+0** |
+| **Rapid** | **10+0**, **10+5**, **15+0**, **15+10** |
 
-Agree on either accepted clock with your opponent before sending the challenge. You may play both games at 15+0, both at 15+10, or one of each. There is no separate two-game allowance for each clock. Complete both games before the season cutoff; no score submission is needed.
+A clock such as 3+2 means three minutes per player with two seconds added after each move.
 
-For practice, use a time control **other than both 15+0 and 15+10**, since either accepted clock can automatically count toward the league.
+- Play other enrolled club members on Chess.com; choose **Standard**, **Rated**, an accepted clock, and **Random** colors.
+- Each category has its own standings, fixtures, results and crosstable. Scores never transfer between categories.
+- Play **two games per opponent in each category**. The first two eligible completed games across that category's accepted clocks count, even if both have the same colors. You may mix clocks within a category; there is no separate two-game allowance per clock.
+- Win **1**, draw **½**, loss **0**. Ties use head-to-head among players tied on points, then Sonneborn–Berger. Exact ties share rank. No automatic forfeits.
+- All games must finish within the season: `2027-01-01T08:00:00Z <= end_time < 2027-06-01T07:00:00Z`. May 31 Pacific games finishing on June 1 UTC count until midnight Pacific.
+- No score submission is needed. Avoid **all listed clocks** for practice against members, since qualifying games count automatically.
+- Completed games from the previous season, before January 1, are excluded.
+
+Both leaderboards and the rules appear on the same website. Select **Blitz** or **Rapid** to inspect that category's fixtures, results and progress.
 
 ## Enable GitHub Pages (one time)
 
@@ -36,19 +38,11 @@ Invite players to [Khukuri Chess Club on Chess.com](https://www.chess.com/club/k
 
 - `roster_mode: "club_auto_add"` in `league.json` enables automatic enrollment.
 - New players get fixtures immediately on the next successful refresh, and eligible games are backfilled to the season start.
-- The first two eligible 15+0 / 15+10 games per pair count, including games played before enrollment within the season dates.
+- The first two eligible games per pair in each category count, including games played before enrollment within the season dates.
 - Once enrolled, a player stays in `roster` even if they leave the club. This preserves their games and opponents' scores.
 - Malformed, empty, or unavailable membership responses fail the refresh and preserve the last successful roster and site. Chess.com caches membership data, so enrollment may lag behind joining.
 - To freeze enrollment, change `roster_mode` to `manual`. The explicit `roster` remains available for organizer corrections. Removing a player recalculates results, so avoid doing so after play starts.
 - The workflow persists both `league.json` and generated data. GitHub Actions already runs the job; NucBox is not required.
-
-## How members play
-
-Arrange a game with each roster opponent. Send a direct Chess.com challenge with **Standard**, **Rated**, **15 minutes**, **0 or 10 seconds increment**, and **Random** color. Play both games before the deadline; the same color may occur twice. No tournament registration or score submission is needed.
-
-The **first two eligible completed games between each pair, regardless of colors,** count. Select Random color in each Chess.com challenge; the API reports actual colors but cannot verify how the challenge color was selected. All qualifying public games between roster members can count, including games outside the club. For practice, avoid both 15+0 and 15+10; use another time control. Later games beyond the first two do not replace results. Games are ordered by completion timestamp, then URL for deterministic ties. Aborted games and unrecognized result combinations do not count.
-
-Eligibility uses **completion time**, not start time: `2026-11-28T08:00:00Z <= end_time < 2027-04-01T07:00:00Z`. March 31 Pacific games finishing on April 1 UTC are included; games finishing after midnight Pacific are excluded.
 
 ## Scoring and corrections
 
@@ -61,11 +55,11 @@ The website includes standings, per-player W/D/L and remaining games, fixtures, 
 ## Refresh and reliability
 
 - Actions requests monthly game archives **serially** at minutes 7, 22, 37, and 52 each hour (15-minute intervals). Pushes and manual runs also refresh.
-- It checks all season months through now, including the April UTC tail. This backfills late API publication and newly enrolled club members. It also automatically enrolls new club members while retaining existing season participants.
+- It checks all season months through now, including the June UTC tail. This backfills late API publication and newly enrolled club members. It also automatically enrolls new club members while retaining existing season participants.
 - Every response must succeed and validate before generated data is replaced. Transient failures retry; persistent failures fail the run, preserving the last successful site and timestamp. Check Actions for failures.
 - The workflow commits the last successful data and deploys `docs/` directly via Pages Actions. The data commit uses `[skip ci]`; deployment happens in the same workflow. Successful refresh commits maintain repository activity during the season.
 - The browser reloads published JSON every five minutes, preserves the selected view/filter, and flags data over one hour old. This is not real-time: GitHub schedules may be delayed or dropped, and Chess.com caches responses.
-- Scheduled API fetch/deploy stops three days after the cutoff: April 4, 2027 at 12:00 a.m. Pacific. Pushes/manual runs still work. GitHub can disable public-repository schedules after 60 days without repository activity; re-enable in Actions if needed.
+- Scheduled API fetch/deploy stops three days after the cutoff: June 4, 2027 at 12:00 a.m. Pacific. Pushes/manual runs still work. GitHub can disable public-repository schedules after 60 days without repository activity; re-enable in Actions if needed.
 - No external packages, server, database, or secrets are required. Usernames and game links are public.
 
 References: [Chess.com API](https://www.chess.com/news/view/published-data-api), [GitHub schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), [Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

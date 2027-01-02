@@ -46,8 +46,15 @@ def score(game):
     return None  # Aborted, unfinished, variants and unfamiliar codes never become draws.
 
 
-def calculate(config, games):
+DIVISIONS = {
+    'blitz': {'name': 'Blitz', 'time_class': 'blitz', 'controls': ('180', '180+0', '180+2', '300', '300+0')},
+    'rapid': {'name': 'Rapid', 'time_class': 'rapid', 'controls': ('600', '600+0', '600+5', '900', '900+0', '900+10')},
+}
+
+
+def calculate(config, games, division='rapid'):
     validate(config)
+    settings = DIVISIONS[division]
     roster = {p.lower(): p for p in config['roster']}
     start, end = bounds(config)
     excluded = set(config.get('excluded_games', []))
@@ -59,11 +66,11 @@ def calculate(config, games):
             if (white == black or white not in roster or black not in roster
                 or not GAME_URL.fullmatch(url) or url in excluded
                 or g.get('rated') is not True or g.get('rules') != 'chess'
-                or g.get('time_class') != 'rapid' or g.get('time_control') not in ('900', '900+0', '900+10')
+                or g.get('time_class') != settings['time_class'] or g.get('time_control') not in settings['controls']
                 or not start <= g['end_time'] < end or score(g) is None):
                 continue
             eligible[url] = {'url': url, 'white': roster[white], 'black': roster[black],
-                             'end_time': g['end_time'], 'white_score': score(g)[0], 'black_score': score(g)[1]}
+                             'end_time': g['end_time'], 'time_control': g['time_control'], 'white_score': score(g)[0], 'black_score': score(g)[1]}
         except (KeyError, TypeError, AttributeError):
             continue
     selected = {}
