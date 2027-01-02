@@ -19,7 +19,7 @@
     "excluded_games": [],
     "roster_mode": "club_auto_add"
   },
-  "updated_at": "2027-01-02T06:49:24.243841+00:00",
+  "updated_at": "2027-01-02T06:58:05.976445+00:00",
   "sources": [
     "https://api.chess.com/pub/club/khukuri-chess-club/members",
     "https://api.chess.com/pub/player/captainmundre/games/2027/01",
@@ -46,7 +46,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "bobbykant",
@@ -58,7 +58,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "captainmundre",
@@ -70,7 +70,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "deeprai57",
@@ -82,7 +82,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "piysub",
@@ -94,7 +94,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "poudel63",
@@ -106,7 +106,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "priteshacharya",
@@ -118,7 +118,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "shree419",
@@ -130,7 +130,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         }
       ],
       "fixtures": [
@@ -153,9 +153,9 @@
         {
           "players": [
             "captainmundre",
-            "bobbykant"
+            "bailey-ranch"
           ],
-          "number": 1,
+          "number": 3,
           "game": null
         },
         {
@@ -163,7 +163,23 @@
             "captainmundre",
             "bobbykant"
           ],
+          "number": 1,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
+            "bobbykant"
+          ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
+            "bobbykant"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -185,6 +201,14 @@
         {
           "players": [
             "captainmundre",
+            "deeprai57"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
             "poudel63"
           ],
           "number": 1,
@@ -196,6 +220,14 @@
             "poudel63"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
+            "poudel63"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -217,6 +249,14 @@
         {
           "players": [
             "captainmundre",
+            "shree419"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
             "piysub"
           ],
           "number": 1,
@@ -233,6 +273,14 @@
         {
           "players": [
             "captainmundre",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
             "priteshacharya"
           ],
           "number": 1,
@@ -244,6 +292,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -265,9 +321,9 @@
         {
           "players": [
             "bailey-ranch",
-            "deeprai57"
+            "bobbykant"
           ],
-          "number": 1,
+          "number": 3,
           "game": null
         },
         {
@@ -275,7 +331,23 @@
             "bailey-ranch",
             "deeprai57"
           ],
+          "number": 1,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
+            "deeprai57"
+          ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
+            "deeprai57"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -297,6 +369,14 @@
         {
           "players": [
             "bailey-ranch",
+            "poudel63"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
             "shree419"
           ],
           "number": 1,
@@ -308,6 +388,14 @@
             "shree419"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
+            "shree419"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -329,6 +417,14 @@
         {
           "players": [
             "bailey-ranch",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
             "priteshacharya"
           ],
           "number": 1,
@@ -340,6 +436,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -361,9 +465,9 @@
         {
           "players": [
             "bobbykant",
-            "poudel63"
+            "deeprai57"
           ],
-          "number": 1,
+          "number": 3,
           "game": null
         },
         {
@@ -371,7 +475,23 @@
             "bobbykant",
             "poudel63"
           ],
+          "number": 1,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
+            "poudel63"
+          ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
+            "poudel63"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -393,6 +513,14 @@
         {
           "players": [
             "bobbykant",
+            "shree419"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
             "piysub"
           ],
           "number": 1,
@@ -409,6 +537,14 @@
         {
           "players": [
             "bobbykant",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
             "priteshacharya"
           ],
           "number": 1,
@@ -420,6 +556,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -441,6 +585,14 @@
         {
           "players": [
             "deeprai57",
+            "poudel63"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "deeprai57",
             "shree419"
           ],
           "number": 1,
@@ -452,6 +604,14 @@
             "shree419"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "deeprai57",
+            "shree419"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -473,6 +633,14 @@
         {
           "players": [
             "deeprai57",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "deeprai57",
             "priteshacharya"
           ],
           "number": 1,
@@ -488,6 +656,14 @@
         },
         {
           "players": [
+            "deeprai57",
+            "priteshacharya"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
             "poudel63",
             "shree419"
           ],
@@ -500,6 +676,14 @@
             "shree419"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "poudel63",
+            "shree419"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -521,6 +705,14 @@
         {
           "players": [
             "poudel63",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "poudel63",
             "priteshacharya"
           ],
           "number": 1,
@@ -532,6 +724,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "poudel63",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -553,6 +753,14 @@
         {
           "players": [
             "shree419",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "shree419",
             "priteshacharya"
           ],
           "number": 1,
@@ -564,6 +772,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "shree419",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -580,6 +796,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "piysub",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         }
       ],
@@ -835,7 +1059,7 @@
         }
       },
       "extra_games": [],
-      "total_games": 56,
+      "total_games": 84,
       "completed_games": 0
     },
     "rapid": {
@@ -850,7 +1074,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "bobbykant",
@@ -862,7 +1086,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "captainmundre",
@@ -874,7 +1098,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "deeprai57",
@@ -886,7 +1110,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "piysub",
@@ -898,7 +1122,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "poudel63",
@@ -910,7 +1134,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "priteshacharya",
@@ -922,7 +1146,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         },
         {
           "player": "shree419",
@@ -934,7 +1158,7 @@
           "head_to_head": 0,
           "sonneborn_berger": 0,
           "rank": 1,
-          "remaining": 14
+          "remaining": 21
         }
       ],
       "fixtures": [
@@ -957,9 +1181,9 @@
         {
           "players": [
             "captainmundre",
-            "bobbykant"
+            "bailey-ranch"
           ],
-          "number": 1,
+          "number": 3,
           "game": null
         },
         {
@@ -967,7 +1191,23 @@
             "captainmundre",
             "bobbykant"
           ],
+          "number": 1,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
+            "bobbykant"
+          ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
+            "bobbykant"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -989,6 +1229,14 @@
         {
           "players": [
             "captainmundre",
+            "deeprai57"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
             "poudel63"
           ],
           "number": 1,
@@ -1000,6 +1248,14 @@
             "poudel63"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
+            "poudel63"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1021,6 +1277,14 @@
         {
           "players": [
             "captainmundre",
+            "shree419"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
             "piysub"
           ],
           "number": 1,
@@ -1037,6 +1301,14 @@
         {
           "players": [
             "captainmundre",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
             "priteshacharya"
           ],
           "number": 1,
@@ -1048,6 +1320,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "captainmundre",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1069,9 +1349,9 @@
         {
           "players": [
             "bailey-ranch",
-            "deeprai57"
+            "bobbykant"
           ],
-          "number": 1,
+          "number": 3,
           "game": null
         },
         {
@@ -1079,7 +1359,23 @@
             "bailey-ranch",
             "deeprai57"
           ],
+          "number": 1,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
+            "deeprai57"
+          ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
+            "deeprai57"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1101,6 +1397,14 @@
         {
           "players": [
             "bailey-ranch",
+            "poudel63"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
             "shree419"
           ],
           "number": 1,
@@ -1112,6 +1416,14 @@
             "shree419"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
+            "shree419"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1133,6 +1445,14 @@
         {
           "players": [
             "bailey-ranch",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
             "priteshacharya"
           ],
           "number": 1,
@@ -1144,6 +1464,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bailey-ranch",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1165,9 +1493,9 @@
         {
           "players": [
             "bobbykant",
-            "poudel63"
+            "deeprai57"
           ],
-          "number": 1,
+          "number": 3,
           "game": null
         },
         {
@@ -1175,7 +1503,23 @@
             "bobbykant",
             "poudel63"
           ],
+          "number": 1,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
+            "poudel63"
+          ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
+            "poudel63"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1197,6 +1541,14 @@
         {
           "players": [
             "bobbykant",
+            "shree419"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
             "piysub"
           ],
           "number": 1,
@@ -1213,6 +1565,14 @@
         {
           "players": [
             "bobbykant",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
             "priteshacharya"
           ],
           "number": 1,
@@ -1224,6 +1584,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "bobbykant",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1245,6 +1613,14 @@
         {
           "players": [
             "deeprai57",
+            "poudel63"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "deeprai57",
             "shree419"
           ],
           "number": 1,
@@ -1256,6 +1632,14 @@
             "shree419"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "deeprai57",
+            "shree419"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1277,6 +1661,14 @@
         {
           "players": [
             "deeprai57",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "deeprai57",
             "priteshacharya"
           ],
           "number": 1,
@@ -1292,6 +1684,14 @@
         },
         {
           "players": [
+            "deeprai57",
+            "priteshacharya"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
             "poudel63",
             "shree419"
           ],
@@ -1304,6 +1704,14 @@
             "shree419"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "poudel63",
+            "shree419"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1325,6 +1733,14 @@
         {
           "players": [
             "poudel63",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "poudel63",
             "priteshacharya"
           ],
           "number": 1,
@@ -1336,6 +1752,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "poudel63",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1357,6 +1781,14 @@
         {
           "players": [
             "shree419",
+            "piysub"
+          ],
+          "number": 3,
+          "game": null
+        },
+        {
+          "players": [
+            "shree419",
             "priteshacharya"
           ],
           "number": 1,
@@ -1368,6 +1800,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "shree419",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         },
         {
@@ -1384,6 +1824,14 @@
             "priteshacharya"
           ],
           "number": 2,
+          "game": null
+        },
+        {
+          "players": [
+            "piysub",
+            "priteshacharya"
+          ],
+          "number": 3,
           "game": null
         }
       ],
@@ -1639,7 +2087,7 @@
         }
       },
       "extra_games": [],
-      "total_games": 56,
+      "total_games": 84,
       "completed_games": 0
     }
   },
@@ -1654,7 +2102,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 14
+      "remaining": 21
     },
     {
       "player": "bobbykant",
@@ -1666,7 +2114,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 14
+      "remaining": 21
     },
     {
       "player": "captainmundre",
@@ -1678,7 +2126,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 14
+      "remaining": 21
     },
     {
       "player": "deeprai57",
@@ -1690,7 +2138,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 14
+      "remaining": 21
     },
     {
       "player": "piysub",
@@ -1702,7 +2150,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 14
+      "remaining": 21
     },
     {
       "player": "poudel63",
@@ -1714,7 +2162,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 14
+      "remaining": 21
     },
     {
       "player": "priteshacharya",
@@ -1726,7 +2174,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 14
+      "remaining": 21
     },
     {
       "player": "shree419",
@@ -1738,7 +2186,7 @@
       "head_to_head": 0,
       "sonneborn_berger": 0,
       "rank": 1,
-      "remaining": 14
+      "remaining": 21
     }
   ],
   "fixtures": [
@@ -1761,9 +2209,9 @@
     {
       "players": [
         "captainmundre",
-        "bobbykant"
+        "bailey-ranch"
       ],
-      "number": 1,
+      "number": 3,
       "game": null
     },
     {
@@ -1771,7 +2219,23 @@
         "captainmundre",
         "bobbykant"
       ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "captainmundre",
+        "bobbykant"
+      ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "captainmundre",
+        "bobbykant"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -1793,6 +2257,14 @@
     {
       "players": [
         "captainmundre",
+        "deeprai57"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "captainmundre",
         "poudel63"
       ],
       "number": 1,
@@ -1804,6 +2276,14 @@
         "poudel63"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "captainmundre",
+        "poudel63"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -1825,6 +2305,14 @@
     {
       "players": [
         "captainmundre",
+        "shree419"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "captainmundre",
         "piysub"
       ],
       "number": 1,
@@ -1841,6 +2329,14 @@
     {
       "players": [
         "captainmundre",
+        "piysub"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "captainmundre",
         "priteshacharya"
       ],
       "number": 1,
@@ -1852,6 +2348,14 @@
         "priteshacharya"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "captainmundre",
+        "priteshacharya"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -1873,9 +2377,9 @@
     {
       "players": [
         "bailey-ranch",
-        "deeprai57"
+        "bobbykant"
       ],
-      "number": 1,
+      "number": 3,
       "game": null
     },
     {
@@ -1883,7 +2387,23 @@
         "bailey-ranch",
         "deeprai57"
       ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "bailey-ranch",
+        "deeprai57"
+      ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "bailey-ranch",
+        "deeprai57"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -1905,6 +2425,14 @@
     {
       "players": [
         "bailey-ranch",
+        "poudel63"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "bailey-ranch",
         "shree419"
       ],
       "number": 1,
@@ -1916,6 +2444,14 @@
         "shree419"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "bailey-ranch",
+        "shree419"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -1937,6 +2473,14 @@
     {
       "players": [
         "bailey-ranch",
+        "piysub"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "bailey-ranch",
         "priteshacharya"
       ],
       "number": 1,
@@ -1948,6 +2492,14 @@
         "priteshacharya"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "bailey-ranch",
+        "priteshacharya"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -1969,9 +2521,9 @@
     {
       "players": [
         "bobbykant",
-        "poudel63"
+        "deeprai57"
       ],
-      "number": 1,
+      "number": 3,
       "game": null
     },
     {
@@ -1979,7 +2531,23 @@
         "bobbykant",
         "poudel63"
       ],
+      "number": 1,
+      "game": null
+    },
+    {
+      "players": [
+        "bobbykant",
+        "poudel63"
+      ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "bobbykant",
+        "poudel63"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -2001,6 +2569,14 @@
     {
       "players": [
         "bobbykant",
+        "shree419"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "bobbykant",
         "piysub"
       ],
       "number": 1,
@@ -2017,6 +2593,14 @@
     {
       "players": [
         "bobbykant",
+        "piysub"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "bobbykant",
         "priteshacharya"
       ],
       "number": 1,
@@ -2028,6 +2612,14 @@
         "priteshacharya"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "bobbykant",
+        "priteshacharya"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -2049,6 +2641,14 @@
     {
       "players": [
         "deeprai57",
+        "poudel63"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "deeprai57",
         "shree419"
       ],
       "number": 1,
@@ -2060,6 +2660,14 @@
         "shree419"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "deeprai57",
+        "shree419"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -2081,6 +2689,14 @@
     {
       "players": [
         "deeprai57",
+        "piysub"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "deeprai57",
         "priteshacharya"
       ],
       "number": 1,
@@ -2096,6 +2712,14 @@
     },
     {
       "players": [
+        "deeprai57",
+        "priteshacharya"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
         "poudel63",
         "shree419"
       ],
@@ -2108,6 +2732,14 @@
         "shree419"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "poudel63",
+        "shree419"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -2129,6 +2761,14 @@
     {
       "players": [
         "poudel63",
+        "piysub"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "poudel63",
         "priteshacharya"
       ],
       "number": 1,
@@ -2140,6 +2780,14 @@
         "priteshacharya"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "poudel63",
+        "priteshacharya"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -2161,6 +2809,14 @@
     {
       "players": [
         "shree419",
+        "piysub"
+      ],
+      "number": 3,
+      "game": null
+    },
+    {
+      "players": [
+        "shree419",
         "priteshacharya"
       ],
       "number": 1,
@@ -2172,6 +2828,14 @@
         "priteshacharya"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "shree419",
+        "priteshacharya"
+      ],
+      "number": 3,
       "game": null
     },
     {
@@ -2188,6 +2852,14 @@
         "priteshacharya"
       ],
       "number": 2,
+      "game": null
+    },
+    {
+      "players": [
+        "piysub",
+        "priteshacharya"
+      ],
+      "number": 3,
       "game": null
     }
   ],
@@ -2443,6 +3115,6 @@
     }
   },
   "extra_games": [],
-  "total_games": 56,
+  "total_games": 84,
   "completed_games": 0
 }
