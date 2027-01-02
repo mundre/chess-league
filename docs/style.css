@@ -22,3 +22,6 @@
 .rules-summary p{margin:5px 0}
 footer{margin-top:18px}
 @media(max-width:720px){.standings-grid{grid-template-columns:minmax(0,1fr)}.masthead img{width:48px;height:48px}.workspace nav{width:auto}}
+
+.standings-grid h2{display:flex;align-items:center;gap:7px}
+.standings-grid h2 img{flex:none;object-fit:contain}

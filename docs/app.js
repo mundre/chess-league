@@ -24,7 +24,7 @@ function render() {
       const rows = board.standings.map(r => [r.rank, profile(r.player), r.played,
         `${r.wins}–${r.draws}–${r.losses}`, fmt(r.points)]);
       const caption = `${clocks[key]} · ${board.completed_games}/${board.total_games} games counted`;
-      return `<section><h2>${categoryNames[key]}</h2>${table(caption,
+      return `<section><h2><img src="${key}.png" width="22" height="22" alt="">${categoryNames[key]}</h2>${table(caption,
         ['#','Player','Played','W–D–L','Pts'], rows, 'compact')}</section>`;
     }).join('')}</div>`;
   } else if (view === 'fixtures') {
